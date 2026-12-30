@@ -1,50 +1,27 @@
-# SCATCH
+# 🛍️ SCATCH – E-Commerce Website
 
 A full-stack SCATCH storefront using Node.js, Express, EJS, MongoDB, Mongoose, Bootstrap 5, express-session, and bcrypt.
 
-## Run locally
-
-Requires Node.js 18+, npm, and a running MongoDB instance.
-
-```powershell
-npm install
-Copy-Item .env.example .env
-npm run seed
-npm run create-admin
-npm run dev
-```
-
-Set a unique `SESSION_SECRET`, `MONGODB_URI`, and admin credentials in `.env` before running the commands. Open http://localhost:3001. Stop the server with Ctrl+C.
+ Open http://localhost:3001
 
 ## Included
 
 - MVC routes/controllers and EJS views styled with Bootstrap 5.
 - bcrypt password hashing and MongoDB-persisted express sessions.
 - MongoDB-backed users, catalog, categories, carts, wishlists, and orders.
-- Guest cart persistence in the MongoDB session, merged into the account after login.
 - Server-validated checkout, stock checks, order records, and owner-only confirmation pages.
-- Role-gated admin dashboard for products and order status management.
 - `npm run seed` adds the sample catalog without overwriting existing products.
-- `npm run create-admin` creates or updates the admin from environment credentials; public signup cannot create admins.
-
-Payment choices are cash on delivery and UPI at delivery; no payment processor is connected. For public deployment, use HTTPS and a strong session secret, restrict MongoDB network access, and add rate limiting and operational monitoring.
-
-
-# 🛍️ SCATCH – E-Commerce Website
-
-SCATCH is a modern e-commerce web application designed for online shopping. It allows users to explore different types of bags, manage their shopping cart, and complete the checkout process through a simple and user-friendly interface.
+- For public deployment, use `HTTPS` and a strong session secret, restrict `MongoDB network access`, and add rate limiting.
 
 ## 🚀 Features
 
 - 🔐 User Registration and Login
 - 🚪 User Logout Functionality
+- 🔒 Session-Based Authentication
 - 🛒 Add Products to Cart
 - ➕ Increase or Decrease Product Quantity
 - 💰 Automatic Cart Total Calculation
-- 🛍️ Browse Different Types of Bags
-- 📦 Checkout Page
 - 🎨 Responsive and User-Friendly UI
-- 🔒 Session-Based Authentication
 
 ## 🛠️ Technologies Used
 
@@ -96,6 +73,18 @@ SCATCH/
 
 *Note: Folder structure may vary depending on your implementation.*
 
+## Run locally
+
+Requires Node.js, npm, and a running MongoDB instance.
+
+```powershell
+npm install
+Copy-Item .env.example .env
+npm run seed
+npm run create-admin
+npm run dev
+```
+
 ## ⚙️ Installation and Setup
 
 ### 1\. Clone the Repository
@@ -116,15 +105,6 @@ cd SCATCH
 npm install
 ```
 
-### 4\. Configure Environment Variables
-
-Create a `.env` file in the root directory and configure your database connection and other required environment variables.
-
-``` env
-PORT=3000
-MONGODB_URI=your_mongodb_connection_string
-```
-
 ### 5\. Start the Server
 
 ``` bash
@@ -139,16 +119,14 @@ http://localhost:3001
 
 ## 🎯 Project Objective
 
-The main objective of SCATCH is to develop a functional e-commerce platform where users can browse products, manage shopping cart quantities, view updated prices, and proceed to checkout.
+The main objective of SCATCH is to develop a functional e-commerce platform where users can browse products, manage shopping cart quantities and proceed to checkout.
 
 ## 👨‍💻 Developer
 
 **Abhijeet Singh**
 
-B.Tech – Computer Science \& Engineering
+B.Tech – Computer Science 
 
-
-GitHub: [abhijeet92-bot](<https://github.com/abhijeet92-bot>)
-
+GitHub: (<https://github.com/abhijeet92-bot>)
 ---
 
