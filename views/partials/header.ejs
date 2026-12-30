@@ -1,0 +1,40 @@
+<div class="announcement">A little good goes a long way. Free shipping over $100.</div>
+<header class="site-header">
+  <nav class="navbar navbar-expand-md p-0" aria-label="Main navigation">
+    <a class="wordmark" href="<%= currentUser ? '/shop' : '/login' %>">SCATCH<span>.</span></a>
+    <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#site-nav" aria-controls="site-nav" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="site-nav">
+      <% if (currentUser) { %>
+        <div class="navbar-nav mx-auto gap-md-3">
+          <a class="nav-link" href="/shop">Shop</a>
+          <a class="nav-link" href="/orders">Orders</a>
+          <a class="nav-link" href="/wishlist">Wishlist</a>
+          <% if (currentUser.role === "admin") { %><a class="nav-link" href="/admin">Admin</a><% } %>
+        </div>
+        <div class="search-control" data-search-control>
+          <button class="search-toggle" type="button" data-search-toggle aria-label="Open product search" aria-expanded="false" aria-controls="nav-search-form"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.5 4.5"></path></svg></button>
+          <form id="nav-search-form" class="nav-search" action="/search" method="get" role="search" hidden data-search-form>
+            <label class="visually-hidden" for="nav-search-input">Search products</label>
+            <input id="nav-search-input" type="search" name="q" placeholder="Search products" value="<%= typeof query !== 'undefined' ? query : '' %>" autocomplete="off" data-search-input>
+            <button type="button" class="search-clear" data-search-clear aria-label="Clear search" <%= typeof query !== "undefined" && query ? "" : "hidden" %>>×</button>
+            <button type="submit" class="search-submit" aria-label="Submit product search">↵</button>
+          </form>
+          <div class="search-suggestions" data-search-suggestions role="listbox" aria-label="Product search suggestions" hidden></div>
+        </div>
+        <div class="header-actions">
+          <span class="account-label"><%= currentUser.name.split(" ")[0] %></span>
+          <a class="text-action" href="/profile">Profile</a>
+          <form action="/logout" method="post"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="text-action" type="submit">Log out</button></form>
+          <a class="header-cart" href="/cart" aria-label="Shopping bag"><span aria-hidden="true">Bag</span><span class="cart-mark">↗</span></a>
+        </div>
+      <% } else { %>
+        <div class="header-actions ms-auto">
+          <a class="text-action" href="/login">Log in</a>
+          <a class="button button-small" href="/signup">Create account</a>
+        </div>
+      <% } %>
+    </div>
+  </nav>
+</header>
+<main id="main-content">
+  <% if (flash) { %><div class="container flash-wrap"><div class="alert alert-<%= flash.type %> alert-dismissible fade show" role="status"><%= flash.message %><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div></div><% } %>
